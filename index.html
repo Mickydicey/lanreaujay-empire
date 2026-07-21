@@ -1,0 +1,1742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lanreaujay Empire — Premium Real Estate & Property Investment</title>
+    <meta name="description" content="Lanreaujay Empire helps you buy or sell land and houses with royal excellence. Premium real estate across Ibadan, Lagos, Ogun, and Ilorin.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#D4A017',
+                        'primary-dark': '#A67C00',
+                        'primary-light': '#FEF9E7',
+                        'primary-glow': '#F4C430',
+                        gold: '#D4A017',
+                        'gold-deep': '#8B6914',
+                        navy: '#1A1A2E',
+                        'navy-light': '#2A2A3E',
+                        'navy-dark': '#0F0F1E',
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                        cinzel: ['Cinzel', 'serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; overflow-x: hidden; }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #D4A017; border-radius: 999px; }
+
+        /* GLASS EFFECT */
+        .glass-effect {
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        /* SHADOWS */
+        .shadow-nav { box-shadow: 0 4px 30px rgba(0,0,0,0.06); }
+        .shadow-card { box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+        .shadow-card-hover { box-shadow: 0 20px 60px rgba(0,0,0,0.12); }
+        .shadow-search { box-shadow: 0 25px 60px rgba(0,0,0,0.12); }
+        .shadow-button { box-shadow: 0 8px 24px rgba(212,160,23,0.35); }
+        .shadow-glow { box-shadow: 0 0 30px rgba(212,160,23,0.4); }
+
+        /* BRAND LOGO */
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        .brand-logo-svg { width: 48px; height: 48px; }
+        .brand-logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+        .brand-logo-name {
+            font-family: 'Cinzel', serif;
+            font-weight: 900;
+            font-size: 1.1rem;
+            letter-spacing: 2.5px;
+        }
+        .brand-logo-name.text-dark { color: #1A1A2E; }
+        .brand-logo-name.text-light { color: #FFFFFF; }
+        .brand-logo-sub {
+            font-family: 'Cinzel', serif;
+            font-size: 0.6rem;
+            font-weight: 600;
+            letter-spacing: 5px;
+            color: #D4A017;
+            text-transform: uppercase;
+        }
+
+        /* NAVIGATION */
+        .nav-link { position: relative; }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: #D4A017;
+            border-radius: 999px;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+        /* MOBILE MENU */
+        .mobile-menu {
+            transition: max-height 0.4s ease, opacity 0.3s ease;
+        }
+        .mobile-menu.open {
+            max-height: 500px;
+            opacity: 1;
+        }
+
+        /* BUTTON EFFECTS */
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255,255,255,0.15);
+            border-radius: 50%;
+            transform: translate(-50%,-50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+        .btn-primary:hover::before { width: 300px; height: 300px; }
+        .btn-primary:hover { transform: translateY(-2px); }
+
+        /* HERO */
+        .hero-section {
+            position: relative;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+        .hero-bg-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+        }
+        .hero-bg-slide.active { opacity: 1; }
+        .hero-bg-slide img, .bg-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(26,26,46,0.88) 0%, rgba(26,26,46,0.65) 50%, rgba(26,26,46,0.82) 100%);
+            z-index: 1;
+        }
+        .hero-overlay-top {
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 200px;
+            background: linear-gradient(to bottom, rgba(26,26,46,0.5), transparent);
+            z-index: 2;
+        }
+        .hero-overlay-bottom {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 200px;
+            background: linear-gradient(to top, rgba(26,26,46,0.9), transparent);
+            z-index: 2;
+        }
+
+        /* CIRCLE SLIDESHOW */
+        .circle-decoration {
+            background: radial-gradient(circle, rgba(212,160,23,0.15) 0%, rgba(212,160,23,0.05) 50%, transparent 70%);
+            border: 2px solid rgba(212,160,23,0.1);
+        }
+        .circle-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1.2s ease-in-out;
+        }
+        .circle-slide.active { opacity: 1; }
+        .circle-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* SLIDE DOTS */
+        .slide-dot {
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+        .slide-dot.active {
+            background: #D4A017 !important;
+            width: 2rem !important;
+        }
+
+        /* SLIDE PROGRESS */
+        .slide-progress {
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform linear;
+        }
+        .slide-progress.running { transform: scaleX(1); }
+
+        /* SLIDE ARROWS */
+        .slide-arrow {
+            transition: all 0.3s ease;
+        }
+        .slide-arrow:hover {
+            background: #D4A017 !important;
+            color: white !important;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        /* SEARCH TABS */
+        .search-tab {
+            transition: all 0.3s ease;
+        }
+        .search-tab.active {
+            color: #D4A017;
+            border-bottom: 2px solid #D4A017;
+        }
+
+        /* HEART BUTTON */
+        .heart-btn {
+            transition: all 0.3s ease;
+        }
+        .heart-btn.liked {
+            color: #EF4444;
+        }
+        .heart-btn.liked i {
+            fill: #EF4444;
+            color: #EF4444;
+        }
+
+        /* STATS SECTION */
+        .stats-bg {
+            background: linear-gradient(135deg, #1A1A2E 0%, #2A2A3E 50%, #1A1A2E 100%);
+        }
+
+        .stat-counter {
+            background: linear-gradient(135deg, #F4C430, #D4A017);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-card {
+            padding: 2rem;
+            border-radius: 1.5rem;
+            transition: all 0.5s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-8px);
+            background: rgba(212,160,23,0.05);
+        }
+
+        .stat-icon-wrapper { transition: all 0.5s ease; }
+        .stat-card:hover .stat-icon-wrapper {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .stat-icon-pulse {
+            position: absolute;
+            inset: -4px;
+            border-radius: inherit;
+            border: 2px solid rgba(212,160,23,0.3);
+            animation: statPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes statPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.15); opacity: 0; }
+        }
+
+        .stat-divider-v {
+            width: 1px;
+            height: 120px;
+            background: linear-gradient(to bottom, transparent, rgba(212,160,23,0.3), transparent);
+        }
+
+        .stat-card.from-left,
+        .stat-card.from-right {
+            opacity: 0;
+            transition: all 0.8s ease;
+        }
+        .stat-card.from-left { transform: translateX(-60px); }
+        .stat-card.from-right { transform: translateX(60px); }
+        .stat-card.from-left.visible,
+        .stat-card.from-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(212,160,23,0.2);
+            border-radius: 50%;
+            animation: particleFloat 8s ease-in-out infinite;
+        }
+
+        @keyframes particleFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.2; }
+            25% { transform: translate(30px, -30px) scale(1.2); opacity: 0.5; }
+            50% { transform: translate(-20px, -60px) scale(0.8); opacity: 0.3; }
+            75% { transform: translate(40px, -20px) scale(1.1); opacity: 0.4; }
+        }
+
+        /* SERVICES */
+        .service-card {
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .service-card:hover {
+            transform: translateY(-12px);
+            border-color: rgba(212,160,23,0.3);
+        }
+        .service-icon {
+            transition: all 0.5s ease;
+        }
+        .service-card:hover .service-icon {
+            background: #D4A017;
+            transform: scale(1.1) rotate(5deg);
+        }
+        .service-card:hover .service-icon i {
+            color: white !important;
+        }
+
+        .service-card-anim {
+            opacity: 0;
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .service-card-anim.from-left { transform: translateX(-60px); }
+        .service-card-anim.from-right { transform: translateX(60px); }
+        .service-card-anim.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* TYPEWRITER */
+        .typewriter-text::after,
+        .presence-typewriter::after {
+            content: '|';
+            animation: blink 0.7s infinite;
+            color: #D4A017;
+            font-weight: 300;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .service-subtitle,
+        .presence-subtitle {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease 0.5s;
+        }
+        .service-subtitle.visible,
+        .presence-subtitle.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* CITY CARDS */
+        .city-card {
+            position: relative;
+            cursor: pointer;
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .city-card:hover { transform: translateY(-12px) scale(1.02); }
+
+        .city-card-img {
+            transition: transform 0.8s ease, filter 0.8s ease;
+        }
+        .city-card:hover .city-card-img {
+            transform: scale(1.12);
+            filter: brightness(1.1);
+        }
+
+        .city-glass-panel {
+            background: linear-gradient(to top, rgba(26,26,46,0.95) 0%, rgba(26,26,46,0.4) 50%, transparent 100%);
+            transition: background 0.5s ease;
+        }
+        .city-card:hover .city-glass-panel {
+            background: linear-gradient(to top, rgba(26,26,46,0.98) 0%, rgba(26,26,46,0.5) 60%, transparent 100%);
+        }
+
+        .city-content-card {
+            background: rgba(255,255,255,0.06);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.5s ease;
+        }
+        .city-card:hover .city-content-card {
+            background: rgba(255,255,255,0.12);
+            border-color: rgba(212,160,23,0.3);
+        }
+
+        .city-title {
+            transition: all 0.5s ease;
+            font-family: 'Cinzel', serif;
+        }
+        .city-card:hover .city-title {
+            letter-spacing: 0.2em;
+            text-shadow: 0 0 30px rgba(212,160,23,0.5);
+        }
+
+        .view-properties-btn {
+            margin-top: 1rem;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.4s ease;
+        }
+        .city-card:hover .view-properties-btn {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* CITY ROUTE */
+        .route-line-fill {
+            width: 0;
+            transition: width 2s ease;
+        }
+        .route-line-fill.animated { width: 100%; }
+
+        .route-stop {
+            transform: translate(-50%, -50%) scale(0);
+            transition: transform 0.5s ease;
+        }
+        .route-stop.visible {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .route-marker {
+            left: 0;
+            transition: left 4s ease;
+        }
+        .route-marker.animated { left: 100%; }
+
+        /* CITY CARD ENTRY ANIMATIONS */
+        #cityGrid .city-card {
+            opacity: 0;
+            transform: translateY(50px) scale(0.95);
+            transition: all 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        #cityGrid .city-card.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* PROPERTY CAROUSEL */
+        .prop-carousel-wrapper { overflow: hidden; }
+
+        .prop-carousel-track {
+            display: flex;
+            transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .prop-carousel-slide {
+            min-width: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            padding: 0 4px 8px;
+        }
+
+        @media (max-width: 1024px) {
+            .prop-carousel-slide {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .prop-carousel-slide {
+                grid-template-columns: 1fr;
+                gap: 1.25rem;
+            }
+        }
+
+        .prop-card {
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .prop-card:hover { transform: translateY(-8px); }
+
+        .prop-card-img-wrap {
+            overflow: hidden;
+            border-radius: 1rem 1rem 0 0;
+        }
+        .prop-card-img-wrap img {
+            transition: transform 0.7s ease;
+        }
+        .prop-card:hover .prop-card-img-wrap img { transform: scale(1.1); }
+
+        .prop-dot {
+            cursor: pointer;
+            transition: all 0.4s ease;
+            height: 8px;
+            border-radius: 999px;
+            background: #d1d5db;
+        }
+        .prop-dot.active {
+            background: #D4A017;
+            width: 28px !important;
+        }
+
+        .prop-progress-bar {
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform linear;
+        }
+        .prop-progress-bar.running { transform: scaleX(1); }
+
+        .prop-slide-badge { font-variant-numeric: tabular-nums; }
+
+        /* SCROLL ANIMATE */
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        .scroll-animate.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ANIMATION HELPERS */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        .animate-fade-in-left { animation: fadeInLeft 0.8s ease-out forwards; }
+        .animate-fade-in-right { animation: fadeInRight 0.8s ease-out forwards; }
+        .animate-fade-in-up { animation: fadeInUp 0.8s ease-out forwards; }
+        .animate-slide-down { animation: slideDown 0.6s ease-out forwards; }
+
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; }
+
+        .slide-counter { font-variant-numeric: tabular-nums; }
+
+        .font-royal { font-family: 'Cinzel', serif; }
+    </style>
+</head>
+
+<body class="bg-white font-inter">
+
+    <!-- SVG DEFINITIONS - CROWN LOGO -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <linearGradient id="lanreauLogoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F4C430"/>
+                <stop offset="50%" stop-color="#D4A017"/>
+                <stop offset="100%" stop-color="#A67C00"/>
+            </linearGradient>
+
+            <linearGradient id="crownShine" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#F4C430"/>
+                <stop offset="50%" stop-color="#D4A017"/>
+                <stop offset="100%" stop-color="#8B6914"/>
+            </linearGradient>
+
+            <symbol id="lanreauLogo" viewBox="0 0 100 100">
+                <!-- Crown on top -->
+                <g transform="translate(50, 12)">
+                    <rect x="-14" y="4" width="28" height="3" rx="0.5" fill="url(#crownShine)"/>
+                    <path d="M -14 4 L -14 -2 L -10 2 L -6 -4 L -2 2 L 0 -6 L 2 2 L 6 -4 L 10 2 L 14 -2 L 14 4 Z" fill="url(#crownShine)"/>
+                    <circle cx="-10" cy="-2" r="1.2" fill="#F4C430"/>
+                    <circle cx="-6" cy="-4" r="1.2" fill="#F4C430"/>
+                    <circle cx="0" cy="-6" r="1.5" fill="#F4C430"/>
+                    <circle cx="6" cy="-4" r="1.2" fill="#F4C430"/>
+                    <circle cx="10" cy="-2" r="1.2" fill="#F4C430"/>
+                </g>
+
+                <!-- Main Q-shaped ring -->
+                <circle cx="50" cy="55" r="30" fill="none" stroke="url(#lanreauLogoGradient)" stroke-width="6"/>
+
+                <!-- Q tail -->
+                <path d="M 68 73 L 78 87 L 66 85 Z" fill="url(#lanreauLogoGradient)"/>
+
+                <!-- Inner details -->
+                <rect x="47" y="35" width="6" height="10" rx="0.5" fill="url(#lanreauLogoGradient)"/>
+                <rect x="47" y="65" width="6" height="10" rx="0.5" fill="url(#lanreauLogoGradient)"/>
+            </symbol>
+        </defs>
+    </svg>
+
+    <!-- HEADER -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-effect shadow-nav animate-slide-down">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="#home" class="brand-logo">
+                    <svg class="brand-logo-svg" aria-label="Lanreaujay Empire logo"><use href="#lanreauLogo"/></svg>
+                    <span class="brand-logo-text">
+                        <span class="brand-logo-name text-dark">LANREAUJAY</span>
+                        <span class="brand-logo-sub">EMPIRE</span>
+                    </span>
+                </a>
+
+                <nav class="hidden lg:flex items-center space-x-8">
+                    <a href="#home" class="nav-link active text-navy font-medium hover:text-primary transition-colors">Home</a>
+                    <a href="#project" class="nav-link text-gray-500 font-medium hover:text-primary transition-colors">Properties</a>
+                    <a href="#services" class="nav-link text-gray-500 font-medium hover:text-primary transition-colors">Services</a>
+                    <a href="#locations" class="nav-link text-gray-500 font-medium hover:text-primary transition-colors">Locations</a>
+                    <a href="#about" class="nav-link text-gray-500 font-medium hover:text-primary transition-colors">About</a>
+                    <a href="#contact" class="nav-link text-gray-500 font-medium hover:text-primary transition-colors">Contact</a>
+                </nav>
+
+                <div class="hidden lg:flex items-center space-x-4">
+                    <button class="text-gray-600 font-medium hover:text-navy transition-colors px-4 py-2">Login</button>
+                    <button class="btn-primary bg-primary text-white font-semibold px-6 py-2.5 rounded-xl shadow-button">Sign Up</button>
+                </div>
+
+                <button class="lg:hidden flex flex-col space-y-1.5 p-2" onclick="toggleMobileMenu()" aria-label="Toggle menu">
+                    <span class="block w-6 h-0.5 bg-navy transition-all"></span>
+                    <span class="block w-6 h-0.5 bg-navy transition-all"></span>
+                    <span class="block w-4 h-0.5 bg-navy transition-all"></span>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="mobile-menu lg:hidden overflow-hidden max-h-0 opacity-0">
+            <div class="px-4 pb-6 pt-2 space-y-3 bg-white border-t border-gray-100">
+                <a href="#home" class="block py-3 px-4 text-navy font-medium rounded-xl hover:bg-primary-light transition-colors">Home</a>
+                <a href="#project" class="block py-3 px-4 text-gray-500 font-medium rounded-xl hover:bg-primary-light transition-colors">Properties</a>
+                <a href="#services" class="block py-3 px-4 text-gray-500 font-medium rounded-xl hover:bg-primary-light transition-colors">Services</a>
+                <a href="#locations" class="block py-3 px-4 text-gray-500 font-medium rounded-xl hover:bg-primary-light transition-colors">Locations</a>
+                <a href="#about" class="block py-3 px-4 text-gray-500 font-medium rounded-xl hover:bg-primary-light transition-colors">About</a>
+                <a href="#contact" class="block py-3 px-4 text-gray-500 font-medium rounded-xl hover:bg-primary-light transition-colors">Contact</a>
+                <div class="flex space-x-3 pt-3">
+                    <button class="flex-1 text-gray-600 font-medium py-2.5 rounded-xl border border-gray-200">Login</button>
+                    <button class="flex-1 bg-primary text-white font-semibold py-2.5 rounded-xl shadow-button">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero-section pt-20">
+        <div id="heroBgContainer" class="absolute inset-0 z-0">
+            <div class="hero-bg-slide active"><img class="bg-img" src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1920&h=1080&fit=crop&q=85" alt=""></div>
+            <div class="hero-bg-slide"><img class="bg-img" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1920&h=1080&fit=crop&q=85" alt=""></div>
+            <div class="hero-bg-slide"><img class="bg-img" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1920&h=1080&fit=crop&q=85" alt=""></div>
+            <div class="hero-bg-slide"><img class="bg-img" src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1920&h=1080&fit=crop&q=85" alt=""></div>
+            <div class="hero-bg-slide"><img class="bg-img" src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=1920&h=1080&fit=crop&q=85" alt=""></div>
+        </div>
+
+        <div class="hero-overlay"></div>
+        <div class="hero-overlay-top"></div>
+        <div class="hero-overlay-bottom"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 lg:pt-24 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center min-h-[calc(100vh-180px)]">
+
+                <!-- LEFT CONTENT -->
+                <div class="space-y-8 lg:pr-8">
+                    <div class="space-y-6">
+                        <div class="animate-fade-in-left opacity-0 delay-100">
+                            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary text-white font-semibold text-sm shadow-button">
+                                <i data-lucide="crown" style="width:14px;height:14px"></i>
+                                Premium Real Estate Empire
+                            </span>
+                        </div>
+
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-tight animate-fade-in-left opacity-0 delay-200">
+                            Own Your
+                            <span class="relative">Empire
+                                <svg class="absolute -bottom-2 left-0 w-full" viewBox="0 0 200 12" fill="none">
+                                    <path d="M2 8C50 2 150 2 198 8" stroke="#D4A017" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+                                </svg>
+                            </span>
+                            of <span class="text-primary">Luxury</span> Properties
+                        </h1>
+
+                        <p class="text-lg text-gray-200 max-w-lg leading-relaxed animate-fade-in-left opacity-0 delay-300">
+                            Lanreaujay Empire helps you buy or sell premium land and houses with elegance and confidence. Trusted expertise across Ibadan, Lagos, Ogun, and Ilorin.
+                        </p>
+                    </div>
+
+                    <!-- Search Card -->
+                    <div class="animate-fade-in-up opacity-0 delay-500">
+                        <div class="bg-white/95 backdrop-blur-md rounded-2xl shadow-search p-6 max-w-xl border border-gray-100/50">
+                            <div class="flex space-x-8 mb-6 border-b border-gray-100">
+                                <button class="search-tab active pb-4 px-1 text-sm font-medium inline-flex items-center gap-2" onclick="switchTab(this)">
+                                    <i data-lucide="home"></i>Buy
+                                </button>
+                                <button class="search-tab pb-4 px-1 text-sm font-medium text-gray-400 inline-flex items-center gap-2" onclick="switchTab(this)">
+                                    <i data-lucide="tag"></i>Sell
+                                </button>
+                                <button class="search-tab pb-4 px-1 text-sm font-medium text-gray-400 inline-flex items-center gap-2" onclick="switchTab(this)">
+                                    <i data-lucide="key-round"></i>Rent
+                                </button>
+                            </div>
+
+                            <div class="grid sm:grid-cols-2 gap-4 mb-4">
+                                <div class="space-y-2">
+                                    <label class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Location</label>
+                                    <div class="relative">
+                                        <i data-lucide="map-pin" class="absolute left-4 top-1/2 -translate-y-1/2 text-primary" style="width:18px;height:18px"></i>
+                                        <select class="w-full bg-gray-50 border border-gray-200 rounded-xl py-3.5 pl-11 pr-4 text-gray-700 font-medium appearance-none focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 cursor-pointer">
+                                            <option>Ibadan</option><option>Lagos</option><option>Ogun</option><option>Ilorin</option>
+                                        </select>
+                                        <i data-lucide="chevron-down" class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" style="width:14px;height:14px"></i>
+                                    </div>
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Property Type</label>
+                                    <div class="relative">
+                                        <i data-lucide="building-2" class="absolute left-4 top-1/2 -translate-y-1/2 text-primary" style="width:18px;height:18px"></i>
+                                        <select class="w-full bg-gray-50 border border-gray-200 rounded-xl py-3.5 pl-11 pr-4 text-gray-700 font-medium appearance-none focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 cursor-pointer">
+                                            <option>Land</option><option>House</option><option>Commercial Property</option><option>Estate Plot</option>
+                                        </select>
+                                        <i data-lucide="chevron-down" class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" style="width:14px;height:14px"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button class="btn-primary w-full bg-primary text-white font-semibold py-3.5 rounded-xl shadow-button flex items-center justify-center gap-2">
+                                <i data-lucide="search" style="width:18px;height:18px"></i>
+                                <span>Search Property</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT - CIRCLE SLIDESHOW -->
+                <div class="relative flex items-center justify-center animate-fade-in-right opacity-0 delay-400">
+                    <div class="absolute w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] lg:w-[480px] lg:h-[480px] xl:w-[520px] xl:h-[520px] circle-decoration rounded-full opacity-90"></div>
+                    <div class="absolute w-[340px] h-[340px] sm:w-[440px] sm:h-[440px] lg:w-[530px] lg:h-[530px] xl:w-[570px] xl:h-[570px] border-2 border-primary/20 rounded-full animate-pulse" style="animation-duration:3s"></div>
+
+                    <div class="relative w-[280px] h-[280px] sm:w-[370px] sm:h-[370px] lg:w-[450px] lg:h-[450px] xl:w-[490px] xl:h-[490px] rounded-full overflow-hidden shadow-2xl z-10 border-4 border-white/60" id="circleSlideshow">
+                        <div class="circle-slide active"><img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800&h=800&fit=crop&crop=center" alt="" loading="eager"><div class="absolute inset-0 bg-gradient-to-t from-navy/30 via-transparent to-transparent"></div></div>
+                        <div class="circle-slide"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&h=800&fit=crop&crop=center" alt=""><div class="absolute inset-0 bg-gradient-to-t from-navy/30 via-transparent to-transparent"></div></div>
+                        <div class="circle-slide"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&h=800&fit=crop&crop=center" alt=""><div class="absolute inset-0 bg-gradient-to-t from-navy/30 via-transparent to-transparent"></div></div>
+                        <div class="circle-slide"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&h=800&fit=crop&crop=center" alt=""><div class="absolute inset-0 bg-gradient-to-t from-navy/30 via-transparent to-transparent"></div></div>
+                        <div class="circle-slide"><img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800&h=800&fit=crop&crop=center" alt=""><div class="absolute inset-0 bg-gradient-to-t from-navy/30 via-transparent to-transparent"></div></div>
+                    </div>
+
+                    <button onclick="prevSlide()" class="slide-arrow absolute left-0 sm:-left-4 lg:-left-6 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/95 rounded-full flex items-center justify-center shadow-card z-20 text-navy">
+                        <i data-lucide="chevron-left" style="width:20px;height:20px"></i>
+                    </button>
+                    <button onclick="nextSlide()" class="slide-arrow absolute right-0 sm:-right-4 lg:-right-6 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/95 rounded-full flex items-center justify-center shadow-card z-20 text-navy">
+                        <i data-lucide="chevron-right" style="width:20px;height:20px"></i>
+                    </button>
+
+                    <div class="absolute -bottom-16 left-1/2 -translate-x-1/2 flex flex-col items-center space-y-3 z-20">
+                        <div class="flex items-center space-x-2" id="slideDots">
+                            <button onclick="goToSlide(0)" class="slide-dot active w-8 h-2 bg-primary rounded-full"></button>
+                            <button onclick="goToSlide(1)" class="slide-dot w-2 h-2 bg-gray-300 rounded-full"></button>
+                            <button onclick="goToSlide(2)" class="slide-dot w-2 h-2 bg-gray-300 rounded-full"></button>
+                            <button onclick="goToSlide(3)" class="slide-dot w-2 h-2 bg-gray-300 rounded-full"></button>
+                            <button onclick="goToSlide(4)" class="slide-dot w-2 h-2 bg-gray-300 rounded-full"></button>
+                        </div>
+                        <div class="w-32 h-0.5 bg-white/30 rounded-full overflow-hidden">
+                            <div id="slideProgress" class="slide-progress h-full bg-primary rounded-full running" style="transition-duration:6000ms"></div>
+                        </div>
+                        <div class="slide-counter text-xs font-semibold text-white/70">
+                            <span id="currentSlideNum" class="text-primary text-sm font-bold">01</span>
+                            <span class="mx-1">/</span><span>05</span>
+                        </div>
+                    </div>
+
+                    <!-- Floating Cards -->
+                    <div class="absolute -left-4 sm:left-0 top-1/4 bg-white/95 backdrop-blur-md rounded-2xl shadow-card p-4 z-20 animate-float" style="animation-delay:1s;animation-duration:5s">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-primary-light rounded-xl flex items-center justify-center">
+                                <i data-lucide="trending-up" class="text-primary" style="width:22px;height:22px"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-400 font-medium">Properties Sold</p>
+                                <p class="text-lg font-bold text-navy">1,500+</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="absolute -right-4 sm:right-0 top-[15%] bg-white/95 backdrop-blur-md rounded-2xl shadow-card p-4 z-20 animate-float" style="animation-delay:2s;animation-duration:4s">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-primary-light rounded-xl flex items-center justify-center">
+                                <i data-lucide="crown" class="text-primary" style="width:22px;height:22px"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-400 font-medium">Client Rating</p>
+                                <div class="flex items-center gap-1">
+                                    <p class="text-lg font-bold text-navy">5.0</p>
+                                    <div class="flex gap-0.5 text-primary">
+                                        <i data-lucide="star" style="width:10px;height:10px" fill="currentColor"></i>
+                                        <i data-lucide="star" style="width:10px;height:10px" fill="currentColor"></i>
+                                        <i data-lucide="star" style="width:10px;height:10px" fill="currentColor"></i>
+                                        <i data-lucide="star" style="width:10px;height:10px" fill="currentColor"></i>
+                                        <i data-lucide="star" style="width:10px;height:10px" fill="currentColor"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS SECTION -->
+    <section id="statsSection" class="py-20 lg:py-28 relative overflow-hidden stats-bg">
+        <div class="particle" style="width:8px;height:8px;top:15%;left:10%;animation-delay:0s"></div>
+        <div class="particle" style="width:12px;height:12px;top:60%;left:85%;animation-delay:1s"></div>
+        <div class="particle" style="width:6px;height:6px;top:30%;left:75%;animation-delay:2s"></div>
+        <div class="particle" style="width:10px;height:10px;top:80%;left:20%;animation-delay:3s"></div>
+        <div class="particle" style="width:14px;height:14px;top:45%;left:50%;animation-delay:1.5s"></div>
+
+        <div class="absolute top-0 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-12">
+                <span class="inline-flex items-center px-4 py-2 rounded-full bg-primary/20 text-primary font-semibold text-sm mb-4 backdrop-blur-sm">Our Empire</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white">Numbers That <span class="text-primary">Shine</span></h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-4 items-center">
+                <div class="stat-card from-left text-center group cursor-pointer">
+                    <div class="relative inline-block mb-6">
+                        <div class="stat-icon-wrapper w-20 h-20 bg-gradient-to-br from-primary to-primary-dark rounded-2xl flex items-center justify-center shadow-glow relative">
+                            <div class="stat-icon-pulse"></div>
+                            <i data-lucide="building-2" class="text-white" style="width:36px;height:36px"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-5xl lg:text-6xl font-black stat-counter counter" data-target="12000" data-format="k">0</h3>
+                    <p class="text-gray-300 mt-3 font-semibold text-lg">Premium Properties</p>
+                    <p class="text-gray-400 text-sm mt-1">Listed & verified</p>
+                </div>
+
+                <div class="stat-card text-center group cursor-pointer relative">
+                    <div class="hidden md:block absolute -left-4 top-1/2 -translate-y-1/2 stat-divider-v"></div>
+                    <div class="hidden md:block absolute -right-4 top-1/2 -translate-y-1/2 stat-divider-v"></div>
+                    <div class="relative inline-block mb-6">
+                        <div class="stat-icon-wrapper w-20 h-20 bg-gradient-to-br from-primary to-primary-dark rounded-2xl flex items-center justify-center shadow-glow relative">
+                            <div class="stat-icon-pulse" style="animation-delay:0.5s"></div>
+                            <i data-lucide="users" class="text-white" style="width:36px;height:36px"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-5xl lg:text-6xl font-black stat-counter counter" data-target="7500" data-format="k">0</h3>
+                    <p class="text-gray-300 mt-3 font-semibold text-lg">Happy Clients</p>
+                    <p class="text-gray-400 text-sm mt-1">Across 4 cities</p>
+                </div>
+
+                <div class="stat-card from-right text-center group cursor-pointer">
+                    <div class="relative inline-block mb-6">
+                        <div class="stat-icon-wrapper w-20 h-20 bg-gradient-to-br from-primary to-primary-dark rounded-2xl flex items-center justify-center shadow-glow relative">
+                            <div class="stat-icon-pulse" style="animation-delay:1s"></div>
+                            <i data-lucide="crown" class="text-white" style="width:36px;height:36px"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-5xl lg:text-6xl font-black stat-counter counter" data-target="75" data-format="plus">0</h3>
+                    <p class="text-gray-300 mt-3 font-semibold text-lg">Awards Winning</p>
+                    <p class="text-gray-400 text-sm mt-1">Industry recognition</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="py-16 lg:py-24 bg-gray-50/50 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-navy/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16" id="servicesHeader">
+                <span class="inline-flex items-center px-4 py-2 rounded-full bg-primary-light text-primary font-semibold text-sm mb-4">Our Services</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-navy mb-4">
+                    <span id="typewriterText" class="typewriter-text"></span>
+                </h2>
+                <p class="text-gray-500 max-w-2xl mx-auto text-lg leading-relaxed service-subtitle">
+                    Premium real estate solutions designed to help you buy, sell, and build your property empire with absolute confidence.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8" id="servicesGrid">
+                <div class="service-card-anim from-left service-card bg-white rounded-2xl p-8 shadow-card hover:shadow-card-hover cursor-pointer border border-gray-100/50 group">
+                    <div class="service-icon w-16 h-16 bg-primary-light rounded-2xl flex items-center justify-center mb-6">
+                        <i data-lucide="home" class="text-primary" style="width:28px;height:28px"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy mb-3">Buy & Sell Properties</h3>
+                    <p class="text-gray-500 leading-relaxed text-sm">We help you buy or sell premium land and houses with ease. Trusted listings, fair pricing, smooth process.</p>
+                    <div class="mt-6 flex items-center gap-2 text-primary font-semibold text-sm opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span>Learn More</span><i data-lucide="arrow-right" style="width:14px;height:14px"></i>
+                    </div>
+                </div>
+
+                <div class="service-card-anim from-right service-card bg-white rounded-2xl p-8 shadow-card hover:shadow-card-hover cursor-pointer border border-gray-100/50 group">
+                    <div class="service-icon w-16 h-16 bg-primary-light rounded-2xl flex items-center justify-center mb-6">
+                        <i data-lucide="user-check" class="text-primary" style="width:28px;height:28px"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy mb-3">Real Estate Consultation</h3>
+                    <p class="text-gray-500 leading-relaxed text-sm">Expert advice and guidance on all your real estate and property acquisition needs from seasoned professionals.</p>
+                    <div class="mt-6 flex items-center gap-2 text-primary font-semibold text-sm opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span>Learn More</span><i data-lucide="arrow-right" style="width:14px;height:14px"></i>
+                    </div>
+                </div>
+
+                <div class="service-card-anim from-left service-card bg-white rounded-2xl p-8 shadow-card hover:shadow-card-hover cursor-pointer border border-gray-100/50 group">
+                    <div class="service-icon w-16 h-16 bg-primary-light rounded-2xl flex items-center justify-center mb-6">
+                        <i data-lucide="file-check-2" class="text-primary" style="width:28px;height:28px"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy mb-3">Property Acquisition</h3>
+                    <p class="text-gray-500 leading-relaxed text-sm">End-to-end support to help you acquire the right property securely with full legal verification and title clarity.</p>
+                    <div class="mt-6 flex items-center gap-2 text-primary font-semibold text-sm opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span>Learn More</span><i data-lucide="arrow-right" style="width:14px;height:14px"></i>
+                    </div>
+                </div>
+
+                <div class="service-card-anim from-right service-card bg-white rounded-2xl p-8 shadow-card hover:shadow-card-hover cursor-pointer border border-gray-100/50 group">
+                    <div class="service-icon w-16 h-16 bg-primary-light rounded-2xl flex items-center justify-center mb-6">
+                        <i data-lucide="trending-up" class="text-primary" style="width:28px;height:28px"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy mb-3">Investment Advisory</h3>
+                    <p class="text-gray-500 leading-relaxed text-sm">Strategic guidance on the best property investments that yield maximum returns and long-term value.</p>
+                    <div class="mt-6 flex items-center gap-2 text-primary font-semibold text-sm opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span>Learn More</span><i data-lucide="arrow-right" style="width:14px;height:14px"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OUR PRESENCE -->
+    <section id="locations" class="py-16 lg:py-24 bg-navy relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-14" id="presenceHeader">
+                <span class="inline-flex items-center px-4 py-2 rounded-full bg-primary text-white font-semibold text-sm mb-4">Our Presence</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">
+                    <span id="presenceTypewriter" class="presence-typewriter"></span>
+                </h2>
+                <p id="presenceSubtitle" class="presence-subtitle text-gray-300 max-w-2xl mx-auto text-lg leading-relaxed">
+                    Find your dream property in any of our four strategic locations across Nigeria.
+                </p>
+            </div>
+
+            <div id="cityGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+                <div class="city-card group h-[430px] rounded-[2rem] overflow-hidden shadow-2xl border border-white/10">
+                    <img class="city-card-img absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=900&h=1100&fit=crop&q=85" alt="Ibadan">
+                    <div class="absolute inset-0 city-glass-panel"></div>
+                    <div class="absolute inset-x-0 bottom-0 p-4">
+                        <div class="city-content-card rounded-2xl p-5">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-xs font-semibold text-white/80 bg-white/10 px-3 py-1 rounded-full">1,500+ Properties</span>
+                                <span class="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-white shadow-button"><i data-lucide="map-pin" style="width:16px;height:16px"></i></span>
+                            </div>
+                            <h3 class="city-title text-3xl font-black text-white tracking-wide">IBADAN</h3>
+                            <p class="text-white/75 text-sm mt-1">Oyo State</p>
+                            <a href="#project" class="view-properties-btn inline-flex items-center gap-2 text-sm font-semibold text-white bg-primary/90 hover:bg-primary px-4 py-2.5 rounded-xl">View Properties <i data-lucide="arrow-right" style="width:15px;height:15px"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="city-card group h-[430px] rounded-[2rem] overflow-hidden shadow-2xl border border-white/10">
+                    <img class="city-card-img absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=900&h=1100&fit=crop&q=85" alt="Lagos">
+                    <div class="absolute inset-0 city-glass-panel"></div>
+                    <div class="absolute inset-x-0 bottom-0 p-4">
+                        <div class="city-content-card rounded-2xl p-5">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-xs font-semibold text-white/80 bg-white/10 px-3 py-1 rounded-full">4,200+ Properties</span>
+                                <span class="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-white shadow-button"><i data-lucide="map-pin" style="width:16px;height:16px"></i></span>
+                            </div>
+                            <h3 class="city-title text-3xl font-black text-white tracking-wide">LAGOS</h3>
+                            <p class="text-white/75 text-sm mt-1">Lagos State</p>
+                            <a href="#project" class="view-properties-btn inline-flex items-center gap-2 text-sm font-semibold text-white bg-primary/90 hover:bg-primary px-4 py-2.5 rounded-xl">View Properties <i data-lucide="arrow-right" style="width:15px;height:15px"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="city-card group h-[430px] rounded-[2rem] overflow-hidden shadow-2xl border border-white/10">
+                    <img class="city-card-img absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=900&h=1100&fit=crop&q=85" alt="Ogun">
+                    <div class="absolute inset-0 city-glass-panel"></div>
+                    <div class="absolute inset-x-0 bottom-0 p-4">
+                        <div class="city-content-card rounded-2xl p-5">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-xs font-semibold text-white/80 bg-white/10 px-3 py-1 rounded-full">2,400+ Properties</span>
+                                <span class="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-white shadow-button"><i data-lucide="map-pin" style="width:16px;height:16px"></i></span>
+                            </div>
+                            <h3 class="city-title text-3xl font-black text-white tracking-wide">OGUN</h3>
+                            <p class="text-white/75 text-sm mt-1">Ogun State</p>
+                            <a href="#project" class="view-properties-btn inline-flex items-center gap-2 text-sm font-semibold text-white bg-primary/90 hover:bg-primary px-4 py-2.5 rounded-xl">View Properties <i data-lucide="arrow-right" style="width:15px;height:15px"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="city-card group h-[430px] rounded-[2rem] overflow-hidden shadow-2xl border border-white/10">
+                    <img class="city-card-img absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1494526585095-c41746248156?w=900&h=1100&fit=crop&q=85" alt="Ilorin">
+                    <div class="absolute inset-0 city-glass-panel"></div>
+                    <div class="absolute inset-x-0 bottom-0 p-4">
+                        <div class="city-content-card rounded-2xl p-5">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-xs font-semibold text-white/80 bg-white/10 px-3 py-1 rounded-full">1,100+ Properties</span>
+                                <span class="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-white shadow-button"><i data-lucide="map-pin" style="width:16px;height:16px"></i></span>
+                            </div>
+                            <h3 class="city-title text-3xl font-black text-white tracking-wide">ILORIN</h3>
+                            <p class="text-white/75 text-sm mt-1">Kwara State</p>
+                            <a href="#project" class="view-properties-btn inline-flex items-center gap-2 text-sm font-semibold text-white bg-primary/90 hover:bg-primary px-4 py-2.5 rounded-xl">View Properties <i data-lucide="arrow-right" style="width:15px;height:15px"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Route Line -->
+            <div id="cityRoute" class="mt-14 max-w-4xl mx-auto hidden lg:block">
+                <div class="relative h-12">
+                    <div class="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[2px] bg-white/15 rounded-full"></div>
+                    <div class="route-line-fill absolute left-0 top-1/2 -translate-y-1/2 h-[2px] bg-primary rounded-full"></div>
+                    <div class="route-stop absolute left-0 top-1/2 w-4 h-4 rounded-full bg-primary shadow-glow"></div>
+                    <div class="route-stop absolute left-[33.333%] top-1/2 w-4 h-4 rounded-full bg-primary shadow-glow"></div>
+                    <div class="route-stop absolute left-[66.666%] top-1/2 w-4 h-4 rounded-full bg-primary shadow-glow"></div>
+                    <div class="route-stop absolute left-full top-1/2 w-4 h-4 rounded-full bg-primary shadow-glow"></div>
+                    <div class="route-marker absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-5 h-5 bg-white rounded-full border-4 border-primary shadow-glow"></div>
+                </div>
+                <div class="grid grid-cols-4 text-center text-xs font-semibold text-white/70 mt-2">
+                    <span>IBADAN</span><span>LAGOS</span><span>OGUN</span><span>ILORIN</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED PROPERTIES -->
+    <section id="project" class="py-16 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-12 scroll-animate">
+                <div>
+                    <span class="inline-flex items-center px-4 py-2 rounded-full bg-primary-light text-primary font-semibold text-sm mb-4">Featured Properties</span>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-navy">Explore Our <span class="text-primary">Finest</span> Properties</h2>
+                    <p class="text-gray-500 mt-3 text-lg max-w-xl">Handpicked premium lands and houses offering excellent value and investment potential.</p>
+                </div>
+                <div class="flex items-center gap-4 flex-shrink-0">
+                    <span class="prop-slide-badge text-sm font-semibold text-gray-400">
+                        <span id="propCurrentNum" class="text-navy font-bold text-lg">01</span>
+                        <span class="mx-1 text-gray-300">/</span>
+                        <span id="propTotalNum">03</span>
+                    </span>
+                    <div class="flex gap-2">
+                        <button onclick="propPrev()" class="w-11 h-11 rounded-full border-2 border-gray-200 flex items-center justify-center text-navy transition-all hover:bg-primary hover:border-primary hover:text-white hover:shadow-button">
+                            <i data-lucide="chevron-left" style="width:18px;height:18px"></i>
+                        </button>
+                        <button onclick="propNext()" class="w-11 h-11 rounded-full bg-primary border-2 border-primary flex items-center justify-center text-white transition-all hover:bg-primary-dark hover:shadow-button">
+                            <i data-lucide="chevron-right" style="width:18px;height:18px"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prop-carousel-wrapper scroll-animate">
+                <div class="w-full h-1 bg-gray-100 rounded-full mb-8 overflow-hidden">
+                    <div id="propProgressBar" class="prop-progress-bar h-full bg-primary rounded-full running" style="transition-duration:5000ms"></div>
+                </div>
+
+                <div id="propCarouselTrack" class="prop-carousel-track">
+
+                    <!-- SLIDE 1 -->
+                    <div class="prop-carousel-slide">
+                        <div class="prop-card group bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover border border-gray-100/50">
+                            <div class="prop-card-img-wrap relative">
+                                <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&h=400&fit=crop" alt="Luxury Family Duplex" class="w-full h-56 object-cover">
+                                <div class="absolute top-4 left-4"><span class="bg-primary text-white text-xs font-bold px-3 py-1.5 rounded-lg">Featured</span></div>
+                                <div class="absolute top-4 right-4"><button class="heart-btn w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white transition-all shadow-md" onclick="toggleHeart(this)"><i data-lucide="heart" style="width:18px;height:18px"></i></button></div>
+                                <div class="absolute inset-0 bg-navy/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                    <button class="bg-white text-navy font-semibold text-sm px-5 py-2.5 rounded-xl translate-y-4 group-hover:translate-y-0 transition-transform duration-300 flex items-center gap-2"><i data-lucide="eye" style="width:15px;height:15px"></i> Quick View</button>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center gap-2 text-gray-400 text-sm mb-2"><i data-lucide="map-pin" class="text-primary" style="width:14px;height:14px"></i>Ibadan, Oyo State</div>
+                                <h3 class="text-lg font-bold text-navy mb-3 group-hover:text-primary transition-colors">Luxury Family Duplex</h3>
+                                <div class="flex items-center gap-4 text-sm text-gray-500 mb-4">
+                                    <span class="flex items-center gap-1.5"><i data-lucide="bed-double" class="text-primary/60" style="width:16px;height:16px"></i>4 Beds</span>
+                                    <span class="flex items-center gap-1.5"><i data-lucide="bath" class="text-primary/60" style="width:16px;height:16px"></i>3 Baths</span>
+                                    <span class="flex items-center gap-1.5"><i data-lucide="ruler" class="text-primary/60" style="width:16px;height:16px"></i>500 sqm</span>
+                                </div>
+                                <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+                                    <span class="text-2xl font-bold text-primary">₦45M</span>
+                                    <button class="text-sm font-semibold text-gray-500 hover:text-primary transition-colors flex items-center gap-2">View Details <i data-lucide="arrow-right" style="width:14px;height:14px"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="prop-card group bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover border border-gray-100/50">
+                            <div class="prop-card-img-wrap relative">
+                                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&h=400&fit=crop" alt="Modern Smart Home" class="w-full h-56 object-cover">
+                                <div class="absolute top-4 left-4"><span class="bg-primary text-white text-xs font-bold px-3 py-1.5 rounded-lg">New</span></div>
+                                <div class="absolute top-4 right-4"><button class="heart-btn w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white transition-all shadow-md" onclick="toggleHeart(this)"><i data-lucide="heart" style="width:18px;height:18px"></i></button></div>
+                                <div class="absolute inset-0 bg-navy/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                    <button class="bg-white text-navy font-semibold text-sm px-5 py-2.5 rounded-xl translate-y-4 group-hover:translate-y-0 transition-transform duration-300 flex items-center gap-2"><i data-lucide="eye" style="width:15px;height:15px"></i> Quick View</button>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center gap-2 text-gray-400 text-sm mb-2"><i data-lucide="map-pin" class="text-primary" style="width:14px;height:14px"></i>Lekki, Lagos</div>
+                                <h3 class="text-lg font-bold text-navy mb-3 group-hover:text-primary transition-colors">Modern Smart Home</h3>
+                                <div class="flex items-center gap-4 text-sm text-gray-500 mb-4">
+                                    <span class="flex items-center gap-1.5"><i data-lucide="bed-double" class="text-primary/60" style="width:16px;height:16px"></i>5 Beds</span>
+                                    <span class="flex items-center gap-1.5"><i data-lucide="bath" class="text-primary/60" style="width:16px;height:16px"></i>4 Baths</span>
+                                    <span class="flex items-center gap-1.5"><i data-lucide="ruler" class="text-primary/60" style="width:16px;height:16px"></i>700 sqm</span>
+                                </div>
+                                <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+                                    <span class="text-2xl font-bold text-primary">₦120M</span>
+                                    <button class="text-sm font-semibold text-gray-500 hover:text-primary transition-colors flex items-center gap-2">View Details <i data-lucide="arrow-right" style="width:14px;height:14px"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="prop-card group bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover border border-gray-100/50">
+                            <div class="prop-card-img-wrap relative">
+                                <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&h=400&fit=crop" alt="Premium Estate Plot" class="w-full h-56 object-cover">
+                                <div class="absolute top-4 left-4"><span class="bg-orange-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg">Hot Deal</span></div>
+                                <div class="absolute top-4 right-4"><button class="heart-btn w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white transition-all shadow-md" onclick="toggleHeart(this)"><i data-lucide="heart" style="width:18px;height:18px"></i></button></div>
+                                <div class="absolute inset-0 bg-navy/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                    <button class="bg-white text-navy font-semibold text-sm px-5 py-2.5 rounded-xl translate-y-4 group-hover:translate-y-0 transition-transform duration-300 flex items-center gap-2"><i data-lucide="eye" style="width:15px;height:15px"></i> Quick View</button>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center gap-2 text-gray-400 text-sm mb-2"><i data-lucide="map-pin" class="text-primary" style="width:14px;height:14px"></i>Ilorin, Kwara State</div>
+                                <h3 class="text-lg font-bold text-navy mb-3 group-hover:text-primary transition-colors">Premium Estate Plot</h3>
+                                <div class="flex items-center gap-4 text-sm text-gray-500 mb-4">
+                                    <span class="flex items-center gap-1.5"><i data-lucide="ruler" class="text-primary/60" style="width:16px;height:16px"></i>1000 sqm</span>
+                                    <span class="flex items-center gap-1.5"><i data-lucide="file-text" class="text-primary/60" style="width:16px;height:16px"></i>C of O</span>
+                                    <span class="flex items-center gap-1.5"><i data-lucide="route" class="text-primary/60" style="width:16px;height:16px"></i>Tarred</span>
+                                </div>
+                                <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+                                    <span class="text-2xl font-bold text-primary">₦15M</span>
+                                    <button class="text-sm font-semibold text-gray-500 hover:text-primary transition-colors flex items-center gap-2">View Details <i data-lucide="arrow-right" style="width:14px;height:14px"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SLIDE 2 -->
+                    <div class="prop-carousel-slide">
+                        <div class="prop-card group bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover border border-gray-100/50">
+                            <div class="prop-card-img-wrap relative">
+                                <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=600&h=400&fit=crop" alt="Executive Villa" class="w-full h-56 object-cover">
+                                <div class="absolute top-4 left-4"><span class="bg-purple-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg">Exclusive</span></div>
+                                <div class="absolute top-4 right-4"><button class="heart-btn w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white transition-all shadow-md" onclick="toggleHeart(this)"><i data-lucide="heart" style="width:18px;height:18px"></i></button></div>
+                                <div class="absolute inset-0 bg-navy/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                    <button class="bg-white text-navy font-semibold text-sm px-5 py-2.5 rounded-xl translate-y-4 group-hover:translate-y-0 transition-transform duration-300 flex items-center gap-2"><i data-lucide="eye" style="width:15px;height:15px"></i> Quick View</button>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center gap-2 text-gray-400 text-sm mb-2"><i data-lucide="map-pin" class="text-primary" style="width:14px;height:14px"></i>Victoria Island, Lagos</div>
+                                <h3 class="text-lg font-bold text-navy mb-3 group-hover:text-primary transition-colors">Executive Waterfront Villa</h3>
+                                <div class="flex items-center gap-4 text-sm text-gray-500 mb-4">
+                                    <span class="flex items-center gap-1.5"><i data-lucide="bed-double" class="text-primary/60" style="width:16px;height:16px"></i>6 Beds</span>
+                                    <span class="flex items-center gap-1.5"><i data-lucide="bath" class="text-primary/60" style="width:16px;height:16px"></i>5 Baths</span>
+                                    <span class="flex items-center gap-1.5"><i data-lucide="ruler" class="text-primary/60" style="width:16px;height:16px"></i>1200 sqm</span>
+                                </div>
+                                <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+                                    <span class="text-2xl font-bold text-primary">₦350M</span>
+                                    <button class="text-sm font-semibold text-gray-500 hover:text-primary transition-colors flex items-center gap-2">View Details <i data-lucide="arrow-right" style="width:14px;height:14px"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="prop-card group bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover border border-gray-100/50">
+                            <div class="prop-card-img-wrap relative">
+                                <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=600&h=400&fit=crop" alt="Garden Bungalow" class="w-full h-56 object-cover">
+                                <div class="absolute top-4 left-4"><span class="bg-primary text-white text-xs font-bold px-3 py-1.5 rounded-lg">Featured</span></div>
+                                <div class="absolute top-4 right-4"><button class="heart-btn w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white transition-all shadow-md" onclick="toggleHeart(this)"><i data-lucide="heart" style="width:18px;height:18px"></i></button></div>
+                                <div class="absolute inset-0 bg-navy/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                    <button class="bg-white text-navy font-semibold text-sm px-5 py-2.5 rounded-xl translate-y-4 group-hover:translate-y-0 transition-transform duration-300 flex items-center gap-2"><i data-lucide="eye" style="width:15px;height:15px"></i> Quick View</button>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center gap-2 text-gray-400 text-sm mb-2"><i data-lucide="map-pin" class="text-primary" style="width:14px;height:14px"></i>Ilorin, Kwara State</div>
+                                <h3 class="text-lg font-bold text-navy mb-3 group-hover:text-primary transition-colors">Garden Bungalow Estate</h3>
+                                <div class="flex items-center gap-4 text-sm text-gray-500 mb-4">
+                                    <span class="flex items-center gap-1.5"><i data-lucide="bed-double" class="text-primary/60" style="width:16px;height:16px"></i>3 Beds</span>
+                                    <span class="flex items-center gap-1.5"><i data-lucide="bath" class="text-primary/60" style="width:16px;height:16px"></i>2 Baths</span>
+                                    <span class="flex items-center gap-1.5"><i data-lucide="ruler" class="text-primary/60" style="width:16px;height:16px"></i>400 sqm</span>
+                                </div>
+                                <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+                                    <span class="text-2xl font-bold text-primary">₦35M</span>
+                                    <button class="text-sm font-semibold text-gray-500 hover:text-primary transition-colors flex items-center gap-2">View Details <i data-lucide="arrow-right" style="width:14px;height:14px"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="prop-card group bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover border border-gray-100/50">
+                            <div class="prop-card-img-wrap relative">
+                                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&h=400&fit=crop" alt="Commercial Plot" class="w-full h-56 object-cover">
+                                <div class="absolute top-4 left-4"><span class="bg-orange-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg">Hot Deal</span></div>
+                                <div class="absolute top-4 right-4"><button class="heart-btn w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white transition-all shadow-md" onclick="toggleHeart(this)"><i data-lucide="heart" style="width:18px;height:18px"></i></button></div>
+                                <div class="absolute inset-0 bg-navy/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                    <button class="bg-white text-navy font-semibold text-sm px-5 py-2.5 rounded-xl translate-y-4 group-hover:translate-y-0 transition-transform duration-300 flex items-center gap-2"><i data-lucide="eye" style="width:15px;height:15px"></i> Quick View</button>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center gap-2 text-gray-400 text-sm mb-2"><i data-lucide="map-pin" class="text-primary" style="width:14px;height:14px"></i>Abeokuta, Ogun State</div>
+                                <h3 class="text-lg font-bold text-navy mb-3 group-hover:text-primary transition-colors">Prime Commercial Plot</h3>
+                                <div class="flex items-center gap-4 text-sm text-gray-500 mb-4">
+                                    <span class="flex items-center gap-1.5"><i data-lucide="ruler" class="text-primary/60" style="width:16px;height:16px"></i>2000 sqm</span>
+                                    <span class="flex items-center gap-1.5"><i data-lucide="file-text" class="text-primary/60" style="width:16px;height:16px"></i>C of O</span>
+                                    <span class="flex items-center gap-1.5"><i data-lucide="route" class="text-primary/60" style="width:16px;height:16px"></i>Tarred</span>
+                                </div>
+                                <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+                                    <span class="text-2xl font-bold text-primary">₦80M</span>
+                                    <button class="text-sm font-semibold text-gray-500 hover:text-primary transition-colors flex items-center gap-2">View Details <i data-lucide="arrow-right" style="width:14px;height:14px"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SLIDE 3 -->
+                    <div class="prop-carousel-slide">
+                        <div class="prop-card group bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover border border-gray-100/50">
+                            <div class="prop-card-img-wrap relative">
+                                <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600&h=400&fit=crop" alt="Farmland Estate" class="w-full h-56 object-cover">
+                                <div class="absolute top-4 left-4"><span class="bg-primary text-white text-xs font-bold px-3 py-1.5 rounded-lg">New</span></div>
+                                <div class="absolute top-4 right-4"><button class="heart-btn w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white transition-all shadow-md" onclick="toggleHeart(this)"><i data-lucide="heart" style="width:18px;height:18px"></i></button></div>
+                                <div class="absolute inset-0 bg-navy/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                    <button class="bg-white text-navy font-semibold text-sm px-5 py-2.5 rounded-xl translate-y-4 group-hover:translate-y-0 transition-transform duration-300 flex items-center gap-2"><i data-lucide="eye" style="width:15px;height:15px"></i> Quick View</button>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center gap-2 text-gray-400 text-sm mb-2"><i data-lucide="map-pin" class="text-primary" style="width:14px;height:14px"></i>Ogun State</div>
+                                <h3 class="text-lg font-bold text-navy mb-3 group-hover:text-primary transition-colors">Agric Farmland Estate</h3>
+                                <div class="flex items-center gap-4 text-sm text-gray-500 mb-4">
+                                    <span class="flex items-center gap-1.5"><i data-lucide="ruler" class="text-primary/60" style="width:16px;height:16px"></i>5 Acres</span>
+                                    <span class="flex items-center gap-1.5"><i data-lucide="file-text" class="text-primary/60" style="width:16px;height:16px"></i>Survey</span>
+                                    <span class="flex items-center gap-1.5"><i data-lucide="droplets" class="text-primary/60" style="width:16px;height:16px"></i>Borehole</span>
+                                </div>
+                                <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+                                    <span class="text-2xl font-bold text-primary">₦25M</span>
+                                    <button class="text-sm font-semibold text-gray-500 hover:text-primary transition-colors flex items-center gap-2">View Details <i data-lucide="arrow-right" style="width:14px;height:14px"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="prop-card group bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover border border-gray-100/50">
+                            <div class="prop-card-img-wrap relative">
+                                <img src="https://images.unsplash.com/photo-1494526585095-c41746248156?w=600&h=400&fit=crop" alt="Terrace House" class="w-full h-56 object-cover">
+                                <div class="absolute top-4 left-4"><span class="bg-primary text-white text-xs font-bold px-3 py-1.5 rounded-lg">Featured</span></div>
+                                <div class="absolute top-4 right-4"><button class="heart-btn w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white transition-all shadow-md" onclick="toggleHeart(this)"><i data-lucide="heart" style="width:18px;height:18px"></i></button></div>
+                                <div class="absolute inset-0 bg-navy/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                    <button class="bg-white text-navy font-semibold text-sm px-5 py-2.5 rounded-xl translate-y-4 group-hover:translate-y-0 transition-transform duration-300 flex items-center gap-2"><i data-lucide="eye" style="width:15px;height:15px"></i> Quick View</button>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center gap-2 text-gray-400 text-sm mb-2"><i data-lucide="map-pin" class="text-primary" style="width:14px;height:14px"></i>Ibadan, Oyo State</div>
+                                <h3 class="text-lg font-bold text-navy mb-3 group-hover:text-primary transition-colors">Modern Terrace House</h3>
+                                <div class="flex items-center gap-4 text-sm text-gray-500 mb-4">
+                                    <span class="flex items-center gap-1.5"><i data-lucide="bed-double" class="text-primary/60" style="width:16px;height:16px"></i>3 Beds</span>
+                                    <span class="flex items-center gap-1.5"><i data-lucide="bath" class="text-primary/60" style="width:16px;height:16px"></i>2 Baths</span>
+                                    <span class="flex items-center gap-1.5"><i data-lucide="ruler" class="text-primary/60" style="width:16px;height:16px"></i>350 sqm</span>
+                                </div>
+                                <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+                                    <span class="text-2xl font-bold text-primary">₦28M</span>
+                                    <button class="text-sm font-semibold text-gray-500 hover:text-primary transition-colors flex items-center gap-2">View Details <i data-lucide="arrow-right" style="width:14px;height:14px"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="prop-card group bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover border border-gray-100/50">
+                            <div class="prop-card-img-wrap relative">
+                                <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&h=400&fit=crop&crop=right" alt="Smart Apartment" class="w-full h-56 object-cover">
+                                <div class="absolute top-4 left-4"><span class="bg-orange-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg">Hot Deal</span></div>
+                                <div class="absolute top-4 right-4"><button class="heart-btn w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white transition-all shadow-md" onclick="toggleHeart(this)"><i data-lucide="heart" style="width:18px;height:18px"></i></button></div>
+                                <div class="absolute inset-0 bg-navy/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                    <button class="bg-white text-navy font-semibold text-sm px-5 py-2.5 rounded-xl translate-y-4 group-hover:translate-y-0 transition-transform duration-300 flex items-center gap-2"><i data-lucide="eye" style="width:15px;height:15px"></i> Quick View</button>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center gap-2 text-gray-400 text-sm mb-2"><i data-lucide="map-pin" class="text-primary" style="width:14px;height:14px"></i>Ilorin, Kwara State</div>
+                                <h3 class="text-lg font-bold text-navy mb-3 group-hover:text-primary transition-colors">Smart Apartment Complex</h3>
+                                <div class="flex items-center gap-4 text-sm text-gray-500 mb-4">
+                                    <span class="flex items-center gap-1.5"><i data-lucide="bed-double" class="text-primary/60" style="width:16px;height:16px"></i>2 Beds</span>
+                                    <span class="flex items-center gap-1.5"><i data-lucide="bath" class="text-primary/60" style="width:16px;height:16px"></i>2 Baths</span>
+                                    <span class="flex items-center gap-1.5"><i data-lucide="ruler" class="text-primary/60" style="width:16px;height:16px"></i>200 sqm</span>
+                                </div>
+                                <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+                                    <span class="text-2xl font-bold text-primary">₦18M</span>
+                                    <button class="text-sm font-semibold text-gray-500 hover:text-primary transition-colors flex items-center gap-2">View Details <i data-lucide="arrow-right" style="width:14px;height:14px"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-center gap-3 mt-10">
+                    <button onclick="propGoTo(0)" class="prop-dot active w-7" id="propDot0"></button>
+                    <button onclick="propGoTo(1)" class="prop-dot w-2" id="propDot1"></button>
+                    <button onclick="propGoTo(2)" class="prop-dot w-2" id="propDot2"></button>
+                </div>
+            </div>
+
+            <div class="text-center mt-12 scroll-animate">
+                <button class="btn-primary bg-primary text-white font-semibold px-8 py-3.5 rounded-xl shadow-button inline-flex items-center gap-2">
+                    <span>View All Properties</span><i data-lucide="arrow-right" style="width:16px;height:16px"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-16 lg:py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <div class="scroll-animate">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=700&h=500&fit=crop" alt="About Lanreaujay Empire" class="rounded-3xl shadow-2xl w-full object-cover h-[400px] lg:h-[500px]">
+                        <div class="absolute -bottom-6 -right-6 bg-primary text-white rounded-2xl p-6 shadow-button">
+                            <p class="text-4xl font-black">15+</p>
+                            <p class="text-sm font-semibold">Years Experience</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="scroll-animate">
+                    <span class="inline-flex items-center px-4 py-2 rounded-full bg-primary-light text-primary font-semibold text-sm mb-4">About Us</span>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-navy mb-6">Building <span class="text-primary">Empires</span> One Property at a Time</h2>
+                    <p class="text-gray-500 text-lg leading-relaxed mb-6">
+                        Lanreaujay Empire is a premier real estate company dedicated to helping Nigerians buy, sell, and invest in premium properties across Ibadan, Lagos, Ogun, and Ilorin. With over 15 years of experience, we've built a reputation for excellence, trust, and outstanding results.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 mb-8">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-primary-light rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="check-circle" class="text-primary" style="width:20px;height:20px"></i>
+                            </div>
+                            <span class="text-navy font-medium text-sm">Verified Properties</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-primary-light rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="shield-check" class="text-primary" style="width:20px;height:20px"></i>
+                            </div>
+                            <span class="text-navy font-medium text-sm">Legal Documentation</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-primary-light rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="handshake" class="text-primary" style="width:20px;height:20px"></i>
+                            </div>
+                            <span class="text-navy font-medium text-sm">Trusted Partners</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-primary-light rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="clock" class="text-primary" style="width:20px;height:20px"></i>
+                            </div>
+                            <span class="text-navy font-medium text-sm">24/7 Support</span>
+                        </div>
+                    </div>
+                    <button class="btn-primary bg-primary text-white font-semibold px-8 py-3.5 rounded-xl shadow-button inline-flex items-center gap-2">
+                        <span>Learn More</span><i data-lucide="arrow-right" style="width:16px;height:16px"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="py-16 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="scroll-animate relative overflow-hidden bg-gradient-to-r from-navy to-navy-light rounded-3xl p-8 sm:p-12 lg:p-16">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-primary/20 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl"></div>
+                <div class="absolute bottom-0 left-0 w-48 h-48 bg-primary/20 rounded-full translate-y-1/2 -translate-x-1/2 blur-2xl"></div>
+                <div class="relative z-10 text-center max-w-3xl mx-auto">
+                    <span class="inline-flex items-center px-4 py-2 rounded-full bg-primary text-white font-semibold text-sm mb-6">Let's Work Together</span>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6">Ready to Build Your Property Empire?</h2>
+                    <p class="text-gray-300 text-lg mb-8 leading-relaxed">Join thousands of satisfied clients who trust Lanreaujay Empire for premium, profitable, and stress-free property acquisition.</p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <a href="tel:08077040082" class="btn-primary bg-primary text-white font-semibold px-8 py-3.5 rounded-xl hover:shadow-lg hover:-translate-y-1 inline-flex items-center gap-2">
+                            <i data-lucide="phone" style="width:18px;height:18px"></i><span>Call: 08077040082</span>
+                        </a>
+                        <a href="tel:09058288196" class="text-white font-semibold px-8 py-3.5 rounded-xl border-2 border-white/30 hover:bg-white/10 transition-all inline-flex items-center gap-2">
+                            <i data-lucide="phone-call" style="width:18px;height:18px"></i><span>09058288196</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-navy-dark text-white pt-16 lg:pt-20 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 mb-12">
+                <div>
+                    <div class="brand-logo mb-6">
+                        <svg class="brand-logo-svg" aria-label="Lanreaujay Empire logo"><use href="#lanreauLogo"/></svg>
+                        <span class="brand-logo-text">
+                            <span class="brand-logo-name text-light">LANREAUJAY</span>
+                            <span class="brand-logo-sub">EMPIRE</span>
+                        </span>
+                    </div>
+                    <p class="text-gray-400 leading-relaxed mb-6">Your trusted partner in luxury real estate across Nigeria. Building empires, one property at a time.</p>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-10 h-10 bg-navy-light rounded-xl flex items-center justify-center hover:bg-primary transition-colors"><i data-lucide="facebook" style="width:18px;height:18px"></i></a>
+                        <a href="#" class="w-10 h-10 bg-navy-light rounded-xl flex items-center justify-center hover:bg-primary transition-colors"><i data-lucide="twitter" style="width:18px;height:18px"></i></a>
+                        <a href="#" class="w-10 h-10 bg-navy-light rounded-xl flex items-center justify-center hover:bg-primary transition-colors"><i data-lucide="instagram" style="width:18px;height:18px"></i></a>
+                        <a href="#" class="w-10 h-10 bg-navy-light rounded-xl flex items-center justify-center hover:bg-primary transition-colors"><i data-lucide="youtube" style="width:18px;height:18px"></i></a>
+                    </div>
+                    <p class="text-primary font-semibold text-sm mt-4">@LanreaujayEmpire</p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-gray-400 hover:text-primary transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="text-primary/50" style="width:12px;height:12px"></i>Home</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-primary transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="text-primary/50" style="width:12px;height:12px"></i>About Us</a></li>
+                        <li><a href="#project" class="text-gray-400 hover:text-primary transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="text-primary/50" style="width:12px;height:12px"></i>Properties</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-primary transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="text-primary/50" style="width:12px;height:12px"></i>Services</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-primary transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="text-primary/50" style="width:12px;height:12px"></i>Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Our Services</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="text-primary/50" style="width:12px;height:12px"></i>Buy Land & Houses</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="text-primary/50" style="width:12px;height:12px"></i>Sell Land & Houses</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="text-primary/50" style="width:12px;height:12px"></i>Real Estate Consultation</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="text-primary/50" style="width:12px;height:12px"></i>Property Acquisition</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="text-primary/50" style="width:12px;height:12px"></i>Investment Advisory</a></li>
+                    </ul>
+                </div>
+
+                <div id="contact">
+                    <h4 class="font-bold text-lg mb-6">Contact Us</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-navy-light rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="map-pin" class="text-primary" style="width:16px;height:16px"></i></div>
+                            <span class="text-gray-400">Ibadan • Lagos • Ogun • Ilorin</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-navy-light rounded-xl flex items-center justify-center flex-shrink-0"><i data-lucide="phone" class="text-primary" style="width:16px;height:16px"></i></div>
+                            <div class="text-gray-400">
+                                <a href="tel:08077040082" class="hover:text-primary transition-colors block">08077040082</a>
+                                <a href="tel:09058288196" class="hover:text-primary transition-colors block">09058288196</a>
+                            </div>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-navy-light rounded-xl flex items-center justify-center flex-shrink-0"><i data-lucide="mail" class="text-primary" style="width:16px;height:16px"></i></div>
+                            <span class="text-gray-400">info@lanreaujayempire.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-navy-light pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-gray-500 text-sm">© 2026 Lanreaujay Empire. All rights reserved.</p>
+                <div class="flex items-center gap-6 text-sm text-gray-500">
+                    <a href="#" class="hover:text-primary transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-primary transition-colors">Terms of Service</a>
+                    <a href="#" class="hover:text-primary transition-colors">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            initHeroSlideshow();
+            initPropertyCarousel();
+            initScrollAnimations();
+            initTypewriters();
+            initStatsCounter();
+            initCityAnimations();
+            initRouteAnimation();
+        });
+
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('open');
+        }
+
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobileMenu').classList.remove('open');
+            });
+        });
+
+        function switchTab(btn) {
+            document.querySelectorAll('.search-tab').forEach(t => {
+                t.classList.remove('active');
+                t.classList.add('text-gray-400');
+            });
+            btn.classList.add('active');
+            btn.classList.remove('text-gray-400');
+        }
+
+        function toggleHeart(btn) {
+            btn.classList.toggle('liked');
+            lucide.createIcons();
+        }
+
+        // HERO SLIDESHOW
+        let heroCurrentSlide = 0;
+        let heroInterval;
+        const HERO_INTERVAL = 6000;
+        const TOTAL_SLIDES = 5;
+
+        function initHeroSlideshow() {
+            resetSlideProgress();
+            heroInterval = setInterval(() => nextSlide(), HERO_INTERVAL);
+        }
+
+        function goToSlide(index) { heroCurrentSlide = index; updateSlideshow(); resetAutoplay(); }
+        function nextSlide() { heroCurrentSlide = (heroCurrentSlide + 1) % TOTAL_SLIDES; updateSlideshow(); resetAutoplay(); }
+        function prevSlide() { heroCurrentSlide = (heroCurrentSlide - 1 + TOTAL_SLIDES) % TOTAL_SLIDES; updateSlideshow(); resetAutoplay(); }
+
+        function updateSlideshow() {
+            document.querySelectorAll('.hero-bg-slide').forEach((s, i) => s.classList.toggle('active', i === heroCurrentSlide));
+            document.querySelectorAll('.circle-slide').forEach((s, i) => s.classList.toggle('active', i === heroCurrentSlide));
+            document.querySelectorAll('.slide-dot').forEach((d, i) => {
+                d.classList.toggle('active', i === heroCurrentSlide);
+                d.style.width = i === heroCurrentSlide ? '2rem' : '0.5rem';
+                d.style.background = i === heroCurrentSlide ? '#D4A017' : '#d1d5db';
+            });
+            document.getElementById('currentSlideNum').textContent = String(heroCurrentSlide + 1).padStart(2, '0');
+            resetSlideProgress();
+        }
+
+        function resetSlideProgress() {
+            const bar = document.getElementById('slideProgress');
+            bar.classList.remove('running');
+            bar.style.transitionDuration = '0ms';
+            bar.style.transform = 'scaleX(0)';
+            requestAnimationFrame(() => requestAnimationFrame(() => {
+                bar.style.transitionDuration = HERO_INTERVAL + 'ms';
+                bar.classList.add('running');
+            }));
+        }
+
+        function resetAutoplay() {
+            clearInterval(heroInterval);
+            heroInterval = setInterval(() => nextSlide(), HERO_INTERVAL);
+        }
+
+        // PROPERTY CAROUSEL
+        let propCurrentSlide = 0;
+        const PROP_TOTAL = 3;
+        const PROP_INTERVAL = 5000;
+        let propAutoplay;
+
+        function initPropertyCarousel() {
+            resetPropProgress();
+            propAutoplay = setInterval(() => propNext(), PROP_INTERVAL);
+        }
+
+        function propGoTo(index) { propCurrentSlide = index; updatePropCarousel(); resetPropAutoplay(); }
+        function propNext() { propCurrentSlide = (propCurrentSlide + 1) % PROP_TOTAL; updatePropCarousel(); resetPropAutoplay(); }
+        function propPrev() { propCurrentSlide = (propCurrentSlide - 1 + PROP_TOTAL) % PROP_TOTAL; updatePropCarousel(); resetPropAutoplay(); }
+
+        function updatePropCarousel() {
+            document.getElementById('propCarouselTrack').style.transform = `translateX(-${propCurrentSlide * 100}%)`;
+            document.getElementById('propCurrentNum').textContent = String(propCurrentSlide + 1).padStart(2, '0');
+            for (let i = 0; i < PROP_TOTAL; i++) {
+                const dot = document.getElementById('propDot' + i);
+                dot.classList.toggle('active', i === propCurrentSlide);
+                dot.style.width = i === propCurrentSlide ? '1.75rem' : '0.5rem';
+            }
+            resetPropProgress();
+        }
+
+        function resetPropProgress() {
+            const bar = document.getElementById('propProgressBar');
+            bar.classList.remove('running');
+            bar.style.transitionDuration = '0ms';
+            bar.style.transform = 'scaleX(0)';
+            requestAnimationFrame(() => requestAnimationFrame(() => {
+                bar.style.transitionDuration = PROP_INTERVAL + 'ms';
+                bar.classList.add('running');
+            }));
+        }
+
+        function resetPropAutoplay() {
+            clearInterval(propAutoplay);
+            propAutoplay = setInterval(() => propNext(), PROP_INTERVAL);
+        }
+
+        function initScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('visible');
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+            document.querySelectorAll('.scroll-animate, .stat-card.from-left, .stat-card.from-right, .service-card-anim').forEach(el => observer.observe(el));
+        }
+
+        function initTypewriters() {
+            const servicesText = 'What We Do Best';
+            const presenceText = 'Where We Operate';
+
+            const servicesObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        typewrite(document.getElementById('typewriterText'), servicesText, 80);
+                        document.querySelector('.service-subtitle').classList.add('visible');
+                        servicesObserver.disconnect();
+                    }
+                });
+            }, { threshold: 0.3 });
+
+            const presenceObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        typewrite(document.getElementById('presenceTypewriter'), presenceText, 80);
+                        document.querySelector('.presence-subtitle').classList.add('visible');
+                        presenceObserver.disconnect();
+                    }
+                });
+            }, { threshold: 0.3 });
+
+            servicesObserver.observe(document.getElementById('servicesHeader'));
+            presenceObserver.observe(document.getElementById('presenceHeader'));
+        }
+
+        function typewrite(element, text, speed) {
+            let i = 0;
+            element.textContent = '';
+            function type() {
+                if (i < text.length) {
+                    element.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+
+        function initStatsCounter() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.querySelectorAll('.counter').forEach(counter => animateCounter(counter));
+                        observer.disconnect();
+                    }
+                });
+            }, { threshold: 0.3 });
+            observer.observe(document.getElementById('statsSection'));
+        }
+
+        function animateCounter(el) {
+            const target = parseInt(el.dataset.target);
+            const format = el.dataset.format;
+            const duration = 2000;
+            const start = Date.now();
+
+            function update() {
+                const elapsed = Date.now() - start;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                const current = Math.floor(eased * target);
+
+                if (format === 'k') {
+                    el.textContent = (current / 1000).toFixed(current >= 1000 ? 0 : 1) + 'K+';
+                } else if (format === 'plus') {
+                    el.textContent = current + '+';
+                } else {
+                    el.textContent = current.toLocaleString();
+                }
+
+                if (progress < 1) requestAnimationFrame(update);
+            }
+            requestAnimationFrame(update);
+        }
+
+        function initCityAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.querySelectorAll('.city-card').forEach((card, i) => {
+                            setTimeout(() => card.classList.add('visible'), i * 200);
+                        });
+                        observer.disconnect();
+                    }
+                });
+            }, { threshold: 0.2 });
+            observer.observe(document.getElementById('cityGrid'));
+        }
+
+        function initRouteAnimation() {
+            const routeEl = document.getElementById('cityRoute');
+            if (!routeEl) return;
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => routeEl.querySelector('.route-line-fill').classList.add('animated'), 300);
+                        routeEl.querySelectorAll('.route-stop').forEach((stop, i) => {
+                            setTimeout(() => stop.classList.add('visible'), 500 + i * 500);
+                        });
+                        setTimeout(() => routeEl.querySelector('.route-marker').classList.add('animated'), 500);
+                        observer.disconnect();
+                    }
+                });
+            }, { threshold: 0.5 });
+            observer.observe(routeEl);
+        }
+
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+            let current = '';
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (window.scrollY >= sectionTop) current = section.getAttribute('id');
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active', 'text-navy');
+                link.classList.add('text-gray-500');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active', 'text-navy');
+                    link.classList.remove('text-gray-500');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
